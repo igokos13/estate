@@ -6,4 +6,5 @@ app_name = 'properties'
 
 urlpatterns = [
     path('', views.property_list, name='property_list'),
+    path('properties/<int:pk>/', views.property_detail, name='detail'),
 ]

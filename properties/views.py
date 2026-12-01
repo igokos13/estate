@@ -33,7 +33,8 @@ def property_list(request: HttpRequest) -> HttpResponse:
 
 
 def property_detail(request: HttpRequest, pk: int) -> HttpResponse:
-    ...
+    property: Property = Property.objects.get(pk=pk)
+    return render(request, "properties/property_detail.html", context={"object": property})
 
 
 def my_properties(request: HttpRequest) -> HttpResponse:
