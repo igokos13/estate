@@ -1,6 +1,6 @@
 from django.db.models import QuerySet
 from  django.http import HttpResponse, HttpRequest
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 
 from .forms import  PropertyFilterForm
 from .models import  Property
@@ -33,7 +33,8 @@ def property_list(request: HttpRequest) -> HttpResponse:
 
 
 def property_detail(request: HttpRequest, pk: int) -> HttpResponse:
-    property: Property = Property.objects.get(pk=pk)
+    property = get_object_or_404(Property, pk=pk)
+
     return render(request, "properties/property_detail.html", context={"object": property})
 
 
